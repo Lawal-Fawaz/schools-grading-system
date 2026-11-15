@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>polytecnic Grading System</title>
+  <link rel="stylesheet" href="polytecnic.css">
+</head>
+<body>
+  <main class="card">
+    <p class="eyebrow">STUDENT GRADE GUIDE</p>
+    <h1>Polytechnic Grading System</h1>
+    <p class="intro">Enter your CGPA to see your classification.</p>
+
+    <nav class="page-nav" aria-label="Grading system pages">
+      <button class="page-button" type="button" onclick="window.location.href='school1.html'">Secondary School</button>
+      <button class="page-button" type="button" onclick="window.location.href='uni.html'">University</button>
+    </nav>
+
+    <label for="student-cgpa">Enter your CGPA</label>
+    <input type="number" id="student-cgpa" placeholder="Enter grade">
+    <button class="grade-button" type="button" onclick="checkCGPA()">Check Where You Belong</button>
+    <p id="display"></p>
+  </main>
+
+  <script src="polytecnic.js"></script>
+</body>
+</html>

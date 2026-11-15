@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>University Grading System</title>
+  <link rel="stylesheet" href="uni.css">
+</head>
+<body>
+  <main class="card">
+    <p class="eyebrow">STUDENT GRADE GUIDE</p>
+    <h1>University Grading System</h1>
+    <p class="intro">Enter your CGPA to see your classification.</p>
+
+    <nav class="page-nav" aria-label="Grading system pages">
+      <button class="page-button" type="button" onclick="window.location.href='school1.html'">Secondary School</button>
+      <button class="page-button" type="button" onclick="window.location.href='polytecnic.html'">Polytechnic</button>
+    </nav>
+
+    <label for="student-cgpa">Enter your CGPA</label>
+    <input type="number" id="student-cgpa" step="0.1" min="0" max="5" placeholder="Enter grade">
+    <button class="grade-button" type="button" onclick="checkCGPA()">Check Where You Belong</button>
+    <p id="display"></p>
+  </main>
+
+  <script src="uni.js"></script>
+</body>
+</html>
