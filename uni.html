@@ -3,26 +3,122 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>University Grading System</title>
+  <title>University Grade Guide | Gradewise</title>
+  <link rel="stylesheet" href="grade-platform.css">
   <link rel="stylesheet" href="uni.css">
 </head>
 <body>
-  <main class="card">
-    <p class="eyebrow">STUDENT GRADE GUIDE</p>
-    <h1>University Grading System</h1>
-    <p class="intro">Enter your CGPA to see your classification.</p>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="uni.html" aria-label="Gradewise home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M5 11.5 16 6l11 5.5L16 17 5 11.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M9 14v6.2c3.9 3.2 10.1 3.2 14 0V14M27 12v7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>Gradewise</strong>
+          <span>ACADEMIC TOOLS</span>
+        </span>
+      </a>
 
-    <nav class="page-nav" aria-label="Grading system pages">
-      <button class="page-button" type="button" onclick="window.location.href='school1.html'">Secondary School</button>
-      <button class="page-button" type="button" onclick="window.location.href='polytecnic.html'">Polytechnic</button>
-    </nav>
+      <nav class="page-nav" aria-label="Grading system pages">
+        <button class="page-button" type="button" onclick="window.location.href='school1.html'">Secondary School</button>
+        <button class="page-button" type="button" onclick="window.location.href='polytecnic.html'">Polytechnic</button>
+        <span class="page-button is-current" aria-current="page">University</span>
+      </nav>
+    </header>
 
-    <label for="student-cgpa">Enter your CGPA</label>
-    <input type="number" id="student-cgpa" step="0.1" min="0" max="5" placeholder="Enter grade">
-    <button class="grade-button" type="button" onclick="checkCGPA()">Check Where You Belong</button>
-    <p id="display"></p>
-  </main>
+    <main class="card">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">UNIVERSITY <span aria-hidden="true">/</span> CGPA GUIDE</p>
+          <h1>See your progress on the 5.00 scale.</h1>
+          <p class="intro">Understand your university classification with a focused CGPA checker and a clear view of each class threshold.</p>
+        </div>
+        <div class="hero-stat" aria-label="CGPA scale from 0 to 5.00">
+          <span class="hero-stat-label">CGPA SCALE</span>
+          <strong>0.00–5.00</strong>
+          <span class="hero-stat-note">Five-point scale</span>
+        </div>
+      </section>
 
+      <section class="workspace-grid" aria-label="University CGPA calculator">
+        <section class="calculator-panel">
+          <div class="panel-heading">
+            <span class="panel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M7 3.75h10A2.25 2.25 0 0 1 19.25 6v12A2.25 2.25 0 0 1 17 20.25H7A2.25 2.25 0 0 1 4.75 18V6A2.25 2.25 0 0 1 7 3.75Z" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M8 8h8M8 12h2m4 0h2m-8 4h2m4 0h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <div>
+              <span class="section-label">CGPA CALCULATOR</span>
+              <h2>Find your classification</h2>
+            </div>
+          </div>
+          <p class="panel-description">Enter your CGPA as a decimal to see the matching class.</p>
+
+          <div class="calculator-controls">
+            <label for="student-cgpa">Enter your CGPA</label>
+            <input type="number" id="student-cgpa" step="0.1" min="0" max="5" placeholder="Enter grade">
+            <p class="input-hint">Use decimal format, for example 4.50. Maximum CGPA is 5.00.</p>
+            <button class="grade-button" type="button" onclick="checkCGPA()">Check Where You Belong</button>
+          </div>
+        </section>
+
+        <aside class="result-panel">
+          <div class="result-heading">
+            <span class="result-icon" aria-hidden="true">✓</span>
+            <span>YOUR CLASSIFICATION</span>
+          </div>
+          <p id="display" aria-live="polite" aria-atomic="true"></p>
+          <p class="result-note">Your classification will appear here as soon as you check your CGPA.</p>
+          <div class="result-divider"></div>
+          <p class="result-footnote">The classification bands use the 5.00 scale shown below.</p>
+        </aside>
+      </section>
+
+      <section class="reference-section" aria-labelledby="reference-title">
+        <div class="section-heading">
+          <div>
+            <span class="section-label">AT A GLANCE</span>
+            <h2>University classification scale</h2>
+          </div>
+          <p>Five-point CGPA thresholds</p>
+        </div>
+        <div class="grade-grid">
+          <article class="grade-band grade-band-top"><span class="band-code band-code-text">First class</span><span class="band-range">≥ 4.50</span></article>
+          <article class="grade-band grade-band-top"><span class="band-code band-code-text">Second Class Upper</span><span class="band-range">3.50–&lt;4.50</span></article>
+          <article class="grade-band"><span class="band-code band-code-text">Second Class Lower</span><span class="band-range">2.40–&lt;3.50</span></article>
+          <article class="grade-band"><span class="band-code band-code-text">Third Class</span><span class="band-range">1.50–&lt;2.40</span></article>
+          <article class="grade-band"><span class="band-code band-code-text">Pass</span><span class="band-range">1.00–&lt;1.50</span></article>
+          <article class="grade-band grade-band-low"><span class="band-code band-code-text">Fail</span><span class="band-range">&lt; 1.00</span></article>
+        </div>
+      </section>
+
+      <section class="insight-grid" aria-label="Helpful information">
+        <article class="insight-card">
+          <span class="insight-number">01</span>
+          <div><h3>Five-point scale</h3><p>Your CGPA is checked against the maximum of 5.00.</p></div>
+        </article>
+        <article class="insight-card">
+          <span class="insight-number">02</span>
+          <div><h3>Decimal entry</h3><p>Enter a decimal value, such as 4.50, to receive a classification.</p></div>
+        </article>
+        <article class="insight-card">
+          <span class="insight-number">03</span>
+          <div><h3>Threshold-led</h3><p>Each class begins at the CGPA threshold shown in the scale above.</p></div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Gradewise <span aria-hidden="true">·</span> Academic tools, built for clarity.</span>
+      <span>Use the grading reference as your guide.</span>
+    </footer>
+  </div>
   <script src="uni.js"></script>
 </body>
 </html>

@@ -3,25 +3,125 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Secondry School</title>
+  <title>Secondary School Grade Guide | Gradewise</title>
+  <link rel="stylesheet" href="grade-platform.css">
   <link rel="stylesheet" href="school1.css">
 </head>
 <body>
-  <main class="card">
-    <p class="eyebrow">STUDENT GRADE GUIDE</p>
-    <h1>Secondary School Grading System</h1>
-    <p class="intro">Enter your score to see your grade.</p>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="school1.html" aria-label="Gradewise home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M5 11.5 16 6l11 5.5L16 17 5 11.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M9 14v6.2c3.9 3.2 10.1 3.2 14 0V14M27 12v7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>Gradewise</strong>
+          <span>ACADEMIC TOOLS</span>
+        </span>
+      </a>
 
-    <nav class="page-nav" aria-label="Grading system pages">
-      <button class="page-button" type="button" onclick="window.location.href='uni.html'">University</button>
-      <button class="page-button" type="button" onclick="window.location.href='polytecnic.html'">Polytechnic</button>
-    </nav>
+      <nav class="page-nav" aria-label="Grading system pages">
+        <span class="page-button is-current" aria-current="page">Secondary School</span>
+        <button class="page-button" type="button" onclick="window.location.href='polytecnic.html'">Polytechnic</button>
+        <button class="page-button" type="button" onclick="window.location.href='uni.html'">University</button>
+      </nav>
+    </header>
 
-    <label for="student-score">Enter your score</label>
-    <input type="text" id="student-score" placeholder="Enter score">
-    <button class="grade-button" type="button" onclick="checkGrade()">Check Grade</button>
-    <p id="display"></p>
-  </main>
+    <main class="card">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">SECONDARY SCHOOL <span aria-hidden="true">/</span> SCORE GUIDE</p>
+          <h1>Give every score a clearer story.</h1>
+          <p class="intro">A calm, straightforward way to understand a result and see where it sits on the grading scale.</p>
+        </div>
+        <div class="hero-stat" aria-label="Score range from 0 to 100">
+          <span class="hero-stat-label">SCORE RANGE</span>
+          <strong>0–100</strong>
+          <span class="hero-stat-note">Whole-number marks</span>
+        </div>
+      </section>
+
+      <section class="workspace-grid" aria-label="Secondary school grade calculator">
+        <section class="calculator-panel">
+          <div class="panel-heading">
+            <span class="panel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M7 3.75h10A2.25 2.25 0 0 1 19.25 6v12A2.25 2.25 0 0 1 17 20.25H7A2.25 2.25 0 0 1 4.75 18V6A2.25 2.25 0 0 1 7 3.75Z" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M8 8h8M8 12h2m4 0h2m-8 4h2m4 0h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <div>
+              <span class="section-label">GRADE CALCULATOR</span>
+              <h2>Check a score</h2>
+            </div>
+          </div>
+          <p class="panel-description">Enter a mark from 0 to 100 to see its grade band.</p>
+
+          <div class="calculator-controls">
+            <label for="student-score">Enter your score</label>
+            <input type="text" id="student-score" placeholder="Enter score">
+            <p class="input-hint">Use a whole-number score between 0 and 100.</p>
+            <button class="grade-button" type="button" onclick="checkGrade()">Check Grade</button>
+          </div>
+        </section>
+
+        <aside class="result-panel">
+          <div class="result-heading">
+            <span class="result-icon" aria-hidden="true">✓</span>
+            <span>YOUR RESULT</span>
+          </div>
+          <p id="display" aria-live="polite" aria-atomic="true"></p>
+          <p class="result-note">Your grade will appear here as soon as you check your score.</p>
+          <div class="result-divider"></div>
+          <p class="result-footnote">Each band follows the score thresholds shown below.</p>
+        </aside>
+      </section>
+
+      <section class="reference-section" aria-labelledby="reference-title">
+        <div class="section-heading">
+          <div>
+            <span class="section-label">AT A GLANCE</span>
+            <h2 id="reference-title">Secondary grading scale</h2>
+          </div>
+          <p>Whole-number percentage bands</p>
+        </div>
+        <div class="grade-grid">
+          <article class="grade-band grade-band-top"><span class="band-code">A1</span><span class="band-range">75–100</span></article>
+          <article class="grade-band grade-band-top"><span class="band-code">B2</span><span class="band-range">70–74</span></article>
+          <article class="grade-band grade-band-top"><span class="band-code">B3</span><span class="band-range">65–69</span></article>
+          <article class="grade-band"><span class="band-code">C4</span><span class="band-range">60–64</span></article>
+          <article class="grade-band"><span class="band-code">C5</span><span class="band-range">55–59</span></article>
+          <article class="grade-band"><span class="band-code">C6</span><span class="band-range">50–54</span></article>
+          <article class="grade-band"><span class="band-code">D7</span><span class="band-range">45–49</span></article>
+          <article class="grade-band"><span class="band-code">E8</span><span class="band-range">40–44</span></article>
+          <article class="grade-band grade-band-low"><span class="band-code">F9</span><span class="band-range">0–39</span></article>
+        </div>
+      </section>
+
+      <section class="insight-grid" aria-label="Helpful information">
+        <article class="insight-card">
+          <span class="insight-number">01</span>
+          <div><h3>One clear result</h3><p>Enter a mark and compare it with the grade bands at a glance.</p></div>
+        </article>
+        <article class="insight-card">
+          <span class="insight-number">02</span>
+          <div><h3>Whole-number scores</h3><p>This guide checks whole-number marks from 0 through 100.</p></div>
+        </article>
+        <article class="insight-card">
+          <span class="insight-number">03</span>
+          <div><h3>Transparent thresholds</h3><p>Every grade band is listed above, so the scale is easy to review.</p></div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Gradewise <span aria-hidden="true">·</span> Academic tools, built for clarity.</span>
+      <span>Use the grading reference as your guide.</span>
+    </footer>
+  </div>
   <script src="school1.js"></script>
 </body>
 </html>
